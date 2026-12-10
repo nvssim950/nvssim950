@@ -1,6 +1,6 @@
 <div align="center">
 
-<sub><samp>NVSSIM950 &nbsp; / &nbsp; ALGIERS, DZ</samp></sub>
+<sub><samp>ALGIERS, DZ</samp></sub>
 
 <h1>Nassim Baheddi</h1>
 
@@ -50,7 +50,5 @@ Full-stack developer · Engineering student
 <p><img src="https://github-readme-stats.shion.dev/api/top-langs/?username=nvssim950&amp;theme=vue-dark&amp;hide_border=true&amp;include_all_commits=true&amp;count_private=true&amp;layout=compact" alt="Most-used languages"></p>
 
 </details>
-
-<a href="https://visitcount.itsvg.in"><img src="https://komarev.com/ghpvc/?username=nvssim950&amp;color=385748&amp;style=flat-square&amp;label=Profile+views" alt="Profile views"></a>
 
 </div>
