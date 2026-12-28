@@ -1,8 +1,9 @@
-<p><a href="https://nvssim950.github.io/nvssim950/"><picture>
+<p align="center"><a href="https://nvssim950.github.io/nvssim950/"><picture>
   <source media="(max-width: 740px)" srcset="assets/activity-compact.svg">
   <img width="100%" src="assets/activity.svg" alt="853 contributions, 354 commits, 104 active days in 2026. Open the interactive contribution calendar. Languages — TypeScript, JavaScript, Python, Go, Java, C, C++, C#, Rust, PHP, Ruby, Swift · Tech stack — React, Next.js, Tailwind, Node.js, FastAPI, n8n, PostgreSQL, MongoDB, Redis, Supabase, Docker, Figma">
 </picture></a></p>
 
+<div align="center">
 <details>
 <summary>Monthly totals · Jan 1 – Dec 27, 2026</summary>
 
@@ -24,3 +25,4 @@
 [Interactive dashboard](https://nvssim950.github.io/nvssim950/) · [3D model](https://github.com/nvssim950/nvssim950/blob/main/Skyline.md)
 
 </details>
+</div>
