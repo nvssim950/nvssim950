@@ -27,7 +27,7 @@ p{margin:0}
 .statline{gap:clamp(28px,4vw,66px);align-items:start}
 .stat{display:flex;flex-direction:column}
 .stat strong{font-weight:600;letter-spacing:-1.9px;line-height:1;font-size:clamp(36px,4vw,48px)}
-.stat span{color:var(--mid);font-size:14px;margin-top:7px;display:flex;align-items:center;gap:6px}
+.stat span{color:var(--mid);font-size:14px;margin-top:7px;text-align:center}
 .tools{gap:8px;align-self:flex-start;pointer-events:auto}
 .group,.range,.pal,.switch{border:1px solid var(--line);border-radius:9px;position:relative;background:var(--panel2);height:37px}
 .group{padding:3px;gap:1px}
@@ -87,10 +87,6 @@ footer p{position:absolute;z-index:6;right:0;bottom:30px;color:var(--mid);backgr
  .head{margin-top:22px}.detail{padding:11px 30px;min-height:46px}footer{margin-top:12px}
 }
 
-.stat span i{color:var(--accent)}
-.stat:nth-child(2) i{color:var(--a)}
-.stat:nth-child(3) i{color:var(--c)}
-.light .stat span i{color:var(--accent)}
 .stat span{margin-top:9px}
 .stat strong{font-variant-numeric:tabular-nums;letter-spacing:-1.6px}
 .readout{display:flex;align-items:center;gap:13px}
@@ -100,14 +96,14 @@ footer p{position:absolute;z-index:6;right:0;bottom:30px;color:var(--mid);backgr
 #plot g[data-id].dim:hover,#plot g[data-id].dim:focus-visible{opacity:1}
 #plot g[data-id].lit .cap{stroke-width:2.4}
 
-@media(max-width:980px){.statline{gap:20px}.stat span{gap:4px}.stat span i svg{width:14px}.tools{gap:5px}}
-@media(min-width:641px) and (max-width:730px){.stat span i{display:none}.statline{gap:15px}.head{margin-inline:15px}.legend{gap:3px}.legend i{width:9px;height:9px}.detail{flex-wrap:wrap}}
+@media(max-width:980px){.statline{gap:20px}.tools{gap:5px}}
+@media(min-width:641px) and (max-width:730px){.statline{gap:15px}.head{margin-inline:15px}.legend{gap:3px}.legend i{width:9px;height:9px}.detail{flex-wrap:wrap}}
 @media(max-width:640px){
- main{padding-top:13px}.stat span{gap:4px}.statline{padding:0}.readout{width:100%;justify-content:space-between;gap:5px}
+ main{padding-top:13px}.statline{padding:0}.readout{width:100%;justify-content:space-between;gap:5px}
  .range select{font-size:14px;padding:0 24px 0 9px}.range svg{right:6px}
  .control{padding-inline:6px}.pal,.switch{width:34px}.tools{gap:6px}
 }
-@media(max-width:410px){.tools .control span{display:none}.stat span i{display:none}.statline{gap:10px}}
+@media(max-width:410px){.tools .control span{display:none}.statline{gap:10px}}
 @media(max-width:360px){.tools{gap:4px}.pal,.switch{width:31px}.range select{padding-left:7px}.group{padding:1px}.control{padding-inline:6px}}
 
 
@@ -150,9 +146,9 @@ footer details{position:static}footer p{left:50%;transform:translateX(-50%);text
 <section class="panel sky" aria-label="GitHub activity">
  <div class="head">
  <div class="statline">
- <div class="stat"><strong id="total"></strong><span><i data-icon="pulse"></i>Contributions</span></div>
- <div class="stat"><strong id="commits"></strong><span><i data-icon="commit"></i>Commits</span></div>
- <div class="stat"><strong id="active"></strong><span><i data-icon="calendar"></i>Active days</span></div>
+ <div class="stat"><strong id="total"></strong><span>Contributions</span></div>
+ <div class="stat"><strong id="commits"></strong><span>Commits</span></div>
+ <div class="stat"><strong id="active"></strong><span>Active days</span></div>
  </div>
  <div class="tools">
  <div class="group"><button class="control" id="three" aria-label="3D skyline" aria-pressed="true" title="3D skyline"><i data-icon="cube"></i><span>3D</span></button><button class="control" id="two" aria-label="Calendar grid" aria-pressed="false" title="Calendar grid"><i data-icon="grid"></i><span>Grid</span></button></div>
@@ -204,17 +200,14 @@ footer details{position:static}footer p{left:50%;transform:translateX(-50%);text
 const db={"2024":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"2025":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,1,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,17,0,0,0,0,11,33,0,4,4,0]},"2026":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,1,1,4,5,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,0,0,0,0,0,6,0,0,0,4,0,5,12,0,0,0,0,0,0,0,0,0,0,3,3,5,0,0,9,32,3,0,0,4,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,2,1,0,2,0,4,1,1,0,2,4,3,4,7,2,0,3,4,3,5,2,0,0,2,9,2,9,1,0,0,13,11,16,13,13,0,0,5,7,14,21,0,0,0,9,33,3,24,15,0,0,14,18,29,8,13,0,0,8,9,8,0,6,0,0,9,13,7,0,0,0,0,0,0,4,20,0,6,12,0,6,6,1,4,6,0,2,0,0,0,2,4,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,3,1,0,0,2,0,20,8,0,0,0,0,0,0,0,0,1,22,2,0,3,0,0,0,2,0,0,0,0,0,2,119,21,3,39,0,0,0],"c":[2,11,11,62,3,1,3,37,64,21,20,119]}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const paths={
- pulse:"M2 12H7L10 4L14 20L17 12H22",
- calendar:"M4 5H20V21H4Z M8 3V7M16 3V7 M4 10H20 M9 15L11 17 15 13",
  cube:"M12 2 21 7 21 17 12 22 3 17 3 7Z M3 7 12 12 21 7 M12 12V22 M7.5 4.5 16.5 9.5",
  grid:"M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z",
  sun:"M17 12A5 5 0 1 1 7 12A5 5 0 0 1 17 12 M12 2V4M12 20V22M2 12H4M20 12H22M5 5 6.5 6.5M17.5 17.5 19 19M5 19 6.5 17.5M17.5 6.5 19 5",
  moon:"M21 14A9.1 9.1 0 0 1 10 3 9 9 0 1 0 21 14Z",
  down:"M6 9 12 15 18 9",out:"M5 19 19 5 M6 5H19V18",
- commit:"M17.5 12A5.5 5.5 0 1 1 6.5 12A5.5 5.5 0 1 1 17.5 12M2 12H6.5M17.5 12H22"
 };
 function icon(name,n=16){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
-$$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,({commit:17,down:15})[e.dataset.icon]));
+$$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,e.dataset.icon==='down'?15:undefined));
 const palettes=[
  ['#265ddc','#258afe','#16baff','#19dfef','#36f1c7','#aaffdf'],
  ['#12655d','#098b6e','#0ab68c','#22dc9a','#61f7aa','#b5ffbb'],
