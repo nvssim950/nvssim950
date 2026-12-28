@@ -216,7 +216,7 @@ const palettes=[
 const mn='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const dayNames='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
-let year=2026,mode=3,pal=0,light=false,sel=null,days,commits,peak,colors,points,focusDay;
+let year=2026,mode=3,pal=2,light=false,sel=null,days,commits,peak,colors,points,focusDay;
 const root=document.documentElement, mob=matchMedia('(max-width:640px)');
 const date=i=>new Date(Date.UTC(year,0,i+1)), mOf=i=>date(i).getUTCMonth();
 const label=i=>mn[mOf(i)]+' '+date(i).getUTCDate();
