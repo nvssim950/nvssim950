@@ -16,9 +16,9 @@ a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit;cu
 button:hover,a:hover{color:var(--txt)}
 button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 svg{display:block;overflow:visible}
-.flex,.head,.tools,.range,.group,footer,.statline,.legend,.control,.detail,.switch,.col,.sub{display:flex;align-items:center}
+.flex,.head,.tools,.range,.group,footer,.statline,.legend,.control,.detail,.switch{display:flex;align-items:center}
 main{margin:0 auto;width:min(1112px,92%);padding:clamp(18px,4.2vh,56px) 0 24px}
-h2,p{margin:0}
+p{margin:0}
 .switch{color:var(--mid);justify-content:center;width:37px;height:37px;border-radius:8px}
 .switch:hover{background:var(--key)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}
@@ -53,56 +53,38 @@ h2,p{margin:0}
 .legend span:first-child{margin-right:4px}.legend span:last-child{margin-left:4px}
 .legend i{width:12px;height:12px;border-radius:3px}
 #hint{position:absolute;pointer-events:none;z-index:4;border:1px solid var(--line);border-radius:8px;padding:6px 11px;white-space:nowrap;font-size:12px;background:var(--bg);color:var(--txt);box-shadow:0 6px 22px #04051322}
-.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:18px 0 0}
-.small{padding:22px 27px 20px}
-h2{font-weight:600;font-size:18px;letter-spacing:-.4px}
-.sub{justify-content:space-between;gap:12px;margin-bottom:17px}
-.sub .flex{gap:10px}
-.sub svg{color:var(--accent)}
-
-#monthInfo{font:13px var(--mono);color:var(--accent)}
-#bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(6px,1.7vw,28px);height:169px}
-.col{flex-direction:column;justify-content:end;gap:7px;position:relative;color:var(--muted);font-size:12px;border-radius:5px}
-.col i{position:relative;width:100%;display:block;height:100%;background:linear-gradient(to top,var(--empty),transparent 96%);border-radius:4px;opacity:.98;overflow:hidden}
-.col u{width:100%;position:absolute;bottom:0;left:0;background:linear-gradient(0deg,var(--bar),var(--top));border-radius:4px 4px 0 0;min-height:0}
-.col strong{font:12px var(--mono);color:var(--mid)}
-.col:hover u,.col.active u{filter:brightness(1.15)}
-.col:hover,.col.active,.col.active strong{color:var(--txt)}
-.col.active u{box-shadow:inset 0 0 0 1px var(--txt)}
 
 footer{justify-content:space-between;color:var(--muted);gap:14px;margin:17px 2px 0;font-size:12px}
 footer a{text-decoration:underline;text-underline-offset:3px}
 footer details{position:relative}
 summary{cursor:pointer}
 footer p{position:absolute;z-index:6;right:0;bottom:30px;color:var(--mid);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 36px #0003;padding:17px;width:min(350px,85vw);font-size:13px}
-@media(min-width:1280px) and (min-height:920px){.small{padding:27px 30px}.pair{gap:22px;margin-top:22px}}
 @media(max-width:980px){
- .small{padding:19px 18px}.head{margin:23px 21px 0}.tools{gap:7px}.control{padding:0 7px}.detail{padding:12px 20px}
- .pair{gap:12px;margin-top:12px}.statline{gap:26px}#plot{margin:0 10px}.sub{gap:5px}.stat span{font-size:13px}
+ .head{margin:23px 21px 0}.tools{gap:7px}.control{padding:0 7px}.detail{padding:12px 20px}
+ .statline{gap:26px}#plot{margin:0 10px}.stat span{font-size:13px}
 }
 @media(max-width:810px){
- main{width:94%}.pair{grid-template-columns:1fr}.tools .control span{display:none}.control{padding:0 8px}.statline{gap:24px}
- .small{padding:20px 23px}.sky .head{gap:8px}.stat span{font-size:12px}.range select{font-size:13px}
+ main{width:94%}.tools .control span{display:none}.control{padding:0 8px}.statline{gap:24px}
+ .sky .head{gap:8px}.stat span{font-size:12px}.range select{font-size:13px}
 }
 @media(max-width:640px){
  main{width:calc(100% - 26px)}
- 
+
  .head{flex-direction:column-reverse;align-items:stretch;margin:16px 16px 0;gap:20px}.tools{align-self:stretch}.range{margin-left:auto}.tools .control span{display:block}
  .statline{gap:10px;justify-content:space-between;padding-right:6px}.stat strong{font-size:33px;letter-spacing:-1px}.stat span{margin-top:4px}
  #plot{margin:0 5px 7px}#plot text{font-size:28px}.detail{flex-direction:column;align-items:flex-start;gap:11px;padding:13px 16px;font-size:12px}#inspect{gap:6px}
  .legend{gap:4px;font-size:11px}.legend i{height:10px;width:10px}
- .small{padding:17px 16px}.panel{border-radius:14px}.sub{margin-bottom:10px}.sub .flex{gap:6px}h2{font-size:16px}#monthInfo{font-size:11px}
- #bars{gap:5px;height:142px}.col,.col strong{font-size:10px}
+ .panel{border-radius:14px}
+
  footer{flex-wrap:wrap;font-size:11px;gap:6px}footer p{right:auto;left:0}
 }
-@media(max-width:370px){.tools .control span{display:none}.stat span{font-size:11px}.small{padding:15px 12px}#monthInfo{font-size:10px}}
-@media (prefers-reduced-motion:no-preference){.col u{animation:rise .4s both;transform-origin:bottom}@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+@media(max-width:370px){.tools .control span{display:none}.stat span{font-size:11px}}
 
 #plot.flat{margin-top:5px;padding-bottom:10px}
 @media(max-width:640px){#plot{margin-top:13px}#plot.flat{margin-top:18px}.range select{font-size:16px}}
 @media(min-width:641px) and (max-width:880px){.tools{gap:5px}}
 @media(max-height:815px) and (min-width:1000px){
- .head{margin-top:22px}.small{padding:17px 24px 16px}.pair{margin-top:14px}#bars{height:146px}.sub{margin-bottom:12px}.detail{padding:11px 30px;min-height:46px}footer{margin-top:12px}
+ .head{margin-top:22px}.detail{padding:11px 30px;min-height:46px}footer{margin-top:12px}
 }
 
 .stat span i{color:var(--accent)}
@@ -114,26 +96,18 @@ footer p{position:absolute;z-index:6;right:0;bottom:30px;color:var(--mid);backgr
 .readout{display:flex;align-items:center;gap:13px}
 #clear{color:var(--accent);font-size:12px;line-height:1.1;border-left:1px solid var(--line);padding-left:13px}
 #clear:hover{text-decoration:underline}
-.pick{position:relative;display:inline-flex;align-items:center}
-.pick select{appearance:none;font:inherit;letter-spacing:inherit;padding:0 15px 0 0;line-height:1.65}
-.pick i{position:absolute;right:0;pointer-events:none;color:var(--muted)}
-.pick i svg{color:inherit}
-.pick:hover{color:var(--accent)}
-.col i{background:linear-gradient(to top,var(--key),transparent 88%)}
-.col u{border-top:1px solid color-mix(in srgb,var(--top),white 22%);border-radius:3px 3px 0 0}
-.col u[style*="height:0%"]{border:0}
 
 #plot g[data-id].dim:hover,#plot g[data-id].dim:focus-visible{opacity:1}
 #plot g[data-id].lit .cap{stroke-width:2.4}
-#monthInfo{white-space:nowrap}
-@media(max-width:980px){.statline{gap:20px}.stat span{gap:4px}.stat span i svg{width:14px}.sub .flex{gap:7px}.tools{gap:5px}}
+
+@media(max-width:980px){.statline{gap:20px}.stat span{gap:4px}.stat span i svg{width:14px}.tools{gap:5px}}
 @media(min-width:641px) and (max-width:730px){.stat span i{display:none}.statline{gap:15px}.head{margin-inline:15px}.legend{gap:3px}.legend i{width:9px;height:9px}.detail{flex-wrap:wrap}}
 @media(max-width:640px){
  main{padding-top:13px}.stat span{gap:4px}.statline{padding:0}.readout{width:100%;justify-content:space-between;gap:5px}
- .pick select{font-size:15px}.range select{font-size:14px;padding:0 24px 0 9px}.range svg{right:6px}
+ .range select{font-size:14px;padding:0 24px 0 9px}.range svg{right:6px}
  .control{padding-inline:6px}.pal,.switch{width:34px}.tools{gap:6px}
 }
-@media(max-width:410px){.tools .control span{display:none}.stat span i{display:none}.statline{gap:10px}.sub{flex-wrap:wrap}}
+@media(max-width:410px){.tools .control span{display:none}.stat span i{display:none}.statline{gap:10px}}
 @media(max-width:360px){.tools{gap:4px}.pal,.switch{width:31px}.range select{padding-left:7px}.group{padding:1px}.control{padding-inline:6px}}
 </style>
 </head>
@@ -157,12 +131,9 @@ footer p{position:absolute;z-index:6;right:0;bottom:30px;color:var(--mid);backgr
  <div id="hint" hidden></div>
  <div class="detail"><div class="readout"><div id="inspect" aria-live="polite"></div><button id="clear" hidden aria-label="Clear selection">Reset</button></div><div class="legend"></div></div>
 </section>
-<div class="pair">
- <section class="panel small"><div class="sub"><h2 class="flex"><i data-icon="columns"></i><span class="pick"><select id="metric" aria-label="Monthly chart" autocomplete="off"><option value="commits">Monthly commits</option><option value="contributions">Monthly contributions</option><option value="active">Monthly active days</option></select><i data-icon="down"></i></span></h2><span id="monthInfo"></span></div><div id="bars"></div></section>
-</div>
 <footer>
  <div><a href="https://github.com/nvssim950">GitHub activity</a> &nbsp; / &nbsp; <span id="stamp"></span></div>
- <details><summary>How these numbers work</summary><p>Each block represents one day on GitHub’s contribution calendar. Taller blocks mean more contributions, on a logarithmic scale. Commits are the separate count GitHub credits to this profile. Choose a metric in the monthly chart. Select a month to highlight its days. Select it again or press Escape to clear. This snapshot covers activity through December 27, 2026.</p></details>
+ <details><summary>How these numbers work</summary><p>Each block represents one day on GitHub’s contribution calendar. Taller blocks mean more contributions, on a logarithmic scale. Commits are the separate count GitHub credits to this profile. Select a day to see its contribution count. Select it again or press Escape to clear. This snapshot covers activity through December 27, 2026.</p></details>
 </footer>
 </main>
 <script>
@@ -170,7 +141,6 @@ const db={"2024":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const paths={
  pulse:"M2 12H7L10 4L14 20L17 12H22",
- columns:"M4 20V13M10 20V4M16 20V9M22 20V16",
  calendar:"M4 5H20V21H4Z M8 3V7M16 3V7 M4 10H20 M9 15L11 17 15 13",
  cube:"M12 2 21 7 21 17 12 22 3 17 3 7Z M3 7 12 12 21 7 M12 12V22 M7.5 4.5 16.5 9.5",
  grid:"M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z",
@@ -180,7 +150,7 @@ const paths={
  commit:"M17.5 12A5.5 5.5 0 1 1 6.5 12A5.5 5.5 0 1 1 17.5 12M2 12H6.5M17.5 12H22"
 };
 function icon(name,n=16){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
-$$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,({commit:17,columns:18,down:15})[e.dataset.icon]));
+$$('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,({commit:17,down:15})[e.dataset.icon]));
 const palettes=[
  ['#265ddc','#258afe','#16baff','#19dfef','#36f1c7','#aaffdf'],
  ['#12655d','#098b6e','#0ab68c','#22dc9a','#61f7aa','#b5ffbb'],
@@ -189,7 +159,7 @@ const palettes=[
 const mn='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const dayNames='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
-let year=2026,mode=3,pal=0,light=false,sel=null,days,commits,peak,monthData,unit,topMonth,colors,points,focusDay;
+let year=2026,mode=3,pal=0,light=false,sel=null,days,commits,peak,colors,points,focusDay;
 const root=document.documentElement, mob=matchMedia('(max-width:640px)');
 const date=i=>new Date(Date.UTC(year,0,i+1)), mOf=i=>date(i).getUTCMonth();
 const label=i=>mn[mOf(i)]+' '+date(i).getUTCDate();
@@ -266,28 +236,6 @@ function plot(){
  if(!three)for(let j=1;j<7;j+=2)labels+=letter(18,43+j*(small?29:24),dayNames[j][0]);
  $('#plot').innerHTML='<svg role="group" aria-label="Daily contributions. Use the arrow keys to move by day or week." viewBox="0 0 '+W+' '+H+'"><defs>'+defs+'</defs>'+shapes+labels+'</svg>';
 }
-function bars(){
- const metric=$('#metric').value;
- $('#metric').style.width=({commits:8.75,contributions:11,active:10.15})[metric]+'em';
- unit={commits:'commit',active:'active day',contributions:'contribution'}[metric];
- monthData=Array(12).fill(0);
- if(metric==='commits')monthData=commits;
- else days.forEach((n,i)=>{monthData[mOf(i)]+=metric==='active'?Number(n>0):n});
- const max=Math.max(...monthData);
- topMonth=monthData.indexOf(max);
- $('#bars').innerHTML=monthData.map((n,i)=>{
- const l=n?Math.min(6,1+Math.round(5*Math.sqrt(n/max))):0;
- return '<button class="col" data-month="'+i+'" aria-pressed="false" aria-label="'+mn[i]+' '+count(n,unit)+'"><strong>'+n+'</strong><i><u style="--top:'+colors[l]+';--bar:'+shade(colors[Math.max(1,l-3)],.84)+';height:'+(n?Math.max(1,n*100/max):0)+'%"></u></i><span>'+mn[i]+'</span></button>'
- }).join('');
- $$('.col').forEach((btn,i)=>{
- btn.onclick=()=>choose('month',i);
- btn.onmouseenter=btn.onfocus=()=>monthInfo(i);
- btn.onmouseleave=btn.onblur=()=>monthInfo(sel?.kind==='month'?sel.id:null);
- });
-}
-function monthInfo(i){
- $('#monthInfo').textContent=i==null?(sum(monthData)?'Peak · '+mn[topMonth]+' '+monthData[topMonth]:count(0,unit)):mn[i]+' · '+monthData[i];
-}
 function choose(kind,id){
  sel=sel?.kind===kind&&sel.id===id?null:{kind,id};
  $('#hint').hidden=true; highlight();
@@ -298,18 +246,11 @@ function inspect(title,description,c){
 function highlight(){
  $('#clear').hidden=!sel;
  let from=0,to=days.length-1;
- if(sel?.kind==='month'){
- const m=sel.id;
- from=days.findIndex((n,i)=>mOf(i)===m);
- to=days.findLastIndex((n,i)=>mOf(i)===m);
- inspect(mn[m]+' '+year,count(sum(days.slice(from,to+1)))+' · '+count(commits[m],'commit')+' · '+count(days.slice(from,to+1).filter(Boolean).length,'active day'),colors[3]);
- }else if(sel?.kind==='day'){
+ if(sel?.kind==='day'){
  from=to=sel.id;
  inspect(dayNames[date(from).getUTCDay()]+', '+label(from),count(days[from]),colors[level(days[from])]);
  }else inspect('Peak day',label(peak)+' · '+count(days[peak]),colors[level(days[peak])]);
- $$('g[data-id]').forEach(e=>{const i=+e.dataset.id,dim=i<from||i>to;e.classList.toggle('dim',dim);e.classList.toggle('lit',!!sel&&!dim&&sel.kind!=='month')});
- $$('.col').forEach((e,i)=>{const active=sel?.kind==='month'&&sel.id===i;e.classList.toggle('active',active);e.setAttribute('aria-pressed',String(active))});
- monthInfo(sel?.kind==='month'?sel.id:null)
+ $$('g[data-id]').forEach(e=>{const i=+e.dataset.id,dim=i<from||i>to;e.classList.toggle('dim',dim);e.classList.toggle('lit',!!sel&&!dim)});
 }
 const field=$('#plot');
 function getDay(e){return e.target.closest('g[data-id]')}
@@ -331,11 +272,10 @@ field.onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();choose('day',n)}
 };
 function render(){
- hint(null);theme();plot();bars();highlight();
+ hint(null);theme();plot();highlight();
  $('#three').setAttribute('aria-pressed',String(mode===3));
  $('#two').setAttribute('aria-pressed',String(mode===2));
 }
-$('#metric').onchange=()=>{bars();highlight()};
 $('#clear').onclick=()=>{sel=null;highlight()};
 $('#two').onclick=()=>{mode=2;render()};$('#three').onclick=()=>{mode=3;render()};
 $('#year').onchange=e=>{year=+e.target.value;sel=null;setup();render()};
